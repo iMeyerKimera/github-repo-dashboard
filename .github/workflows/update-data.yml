@@ -2,12 +2,38 @@ name: Update Repository Data
 
 on:
   schedule:
-    # Runs every day at midnight UTC
-    - cron: '0 0 * * *'
+    # Check every Monday; the cadence job selects alternating weeks.
+    - cron: '15 0 * * 1'
   workflow_dispatch:
 
 jobs:
+  check-cadence:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      due: ${{ steps.cadence.outputs.due }}
+    steps:
+      - name: Check refresh cadence
+        id: cadence
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Count UTC weeks from a fixed Monday so the cadence survives year boundaries.
+          anchor=$(date -u -d '2026-11-30' +%s)
+          weeks=$(( ($(date -u +%s) - anchor) / 604800 ))
+          if (( weeks % 2 == 0 )); then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'due=false' >> "$GITHUB_OUTPUT"
+          fi
+
   update-data:
+    needs: check-cadence
+    if: needs.check-cadence.outputs.due == 'true'
     runs-on: ubuntu-latest
 
     permissions:

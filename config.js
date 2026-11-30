@@ -50,16 +50,13 @@ const CONFIG = {
         'Swift': '#ffac45'
     },
 
-    // Trending calculation (days for trending)
-    TRENDING_DAYS: 7,
-
     // Cache settings
     CACHE_DURATION: 30 * 60 * 1000, // 30 minutes
     USE_CACHE: true,
 
     // Local data settings
     USE_LOCAL_DATA_FIRST: true,
-    LOCAL_DATA_MAX_AGE_DAYS: 7
+    LOCAL_DATA_MAX_AGE_DAYS: 15 // Two-week refresh interval plus one day of grace
 };
 
 // Helper function to get category color

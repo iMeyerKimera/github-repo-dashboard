@@ -54,32 +54,13 @@
             </div>
 
             <div class="header-actions">
-                <button class="theme-toggle" aria-label="Toggle theme">
+                <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
                     <i class="fas fa-moon"></i>
                     <i class="fas fa-sun"></i>
                 </button>
-                <button class="refresh-btn" aria-label="Refresh data">
+                <button class="refresh-btn" aria-label="Refresh data" title="Refresh data">
                     <i class="fas fa-sync-alt"></i>
                 </button>
-            </div>
-        </div>
-
-        <div class="stats-bar">
-            <div class="stat-item">
-                <span class="stat-number" id="total-repos">0</span>
-                <span class="stat-label">Total Repos</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" id="total-stars">0</span>
-                <span class="stat-label">Total Stars</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" id="total-forks">0</span>
-                <span class="stat-label">Total Forks</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number" id="categories-count">0</span>
-                <span class="stat-label">Categories</span>
             </div>
         </div>
 
@@ -105,57 +86,85 @@
     <main id="main-content" class="main-content">
         <!-- Filter Panel -->
         <aside class="filter-panel" aria-label="Filter options">
-            <div class="filter-section">
-                <h3 class="filter-title">
-                    <i class="fas fa-filter"></i>
-                    Filters
-                </h3>
-
-                <!-- Category Filter -->
-                <div class="filter-group">
-                    <h4 class="filter-subtitle">Categories</h4>
-                    <div class="category-grid" id="category-filters"></div>
-                </div>
-
-                <!-- Sort Filter -->
-                <div class="filter-group">
-                    <h4 class="filter-subtitle">Sort By</h4>
-                    <select id="sort-select" class="filter-select" aria-label="Sort repositories by">
-                        <option value="stars">Most Stars</option>
-                        <option value="forks">Most Forks</option>
-                        <option value="updated">Recently Updated</option>
-                        <option value="trending">Trending (Stars/Day)</option>
-                        <option value="newest">Newest</option>
-                    </select>
-                </div>
-
-                <!-- Date Range -->
-                <div class="filter-group">
-                    <h4 class="filter-subtitle">Updated Within</h4>
-                    <select id="date-range" class="filter-select" aria-label="Filter by last update">
-                        <option value="all">Any Time</option>
-                        <option value="week">Past Week</option>
-                        <option value="month">Past Month</option>
-                        <option value="year">Past Year</option>
-                    </select>
-                </div>
-
-                <!-- Language Filter -->
-                <div class="filter-group">
-                    <h4 class="filter-subtitle">Language</h4>
-                    <div class="language-filter" id="language-filter"></div>
-                </div>
-
-                <!-- Reset Button -->
-                <button id="reset-filters" class="reset-btn">
-                    <i class="fas fa-redo"></i>
-                    Reset Filters
-                </button>
+            <div class="mobile-category">
+                <label class="filter-subtitle" for="category-select">Category</label>
+                <select id="category-select" class="filter-select"></select>
             </div>
+
+            <details id="filter-details">
+                <summary class="filter-title">
+                    <i class="fas fa-filter" aria-hidden="true"></i>
+                    Filters <span id="active-filter-count"></span>
+                </summary>
+                <div class="filter-section">
+                    <div class="filter-group category-filter-group">
+                        <p class="filter-subtitle">Categories</p>
+                        <div class="category-grid" id="category-filters"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-subtitle" for="sort-select">Sort By</label>
+                        <select id="sort-select" class="filter-select">
+                            <option value="stars">Most Stars</option>
+                            <option value="forks">Most Forks</option>
+                            <option value="updated">Recently Updated</option>
+                            <option value="stars-per-day">Stars/Day (Lifetime)</option>
+                            <option value="newest">Newest</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-subtitle" for="date-range">Updated Within</label>
+                        <select id="date-range" class="filter-select">
+                            <option value="all">Any Time</option>
+                            <option value="week">Past Week</option>
+                            <option value="month">Past Month</option>
+                            <option value="year">Past Year</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-subtitle" for="language-filter">Language</label>
+                        <select id="language-filter" class="filter-select">
+                            <option value="">All Languages</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="reset-filters" class="reset-btn" type="button">
+                            <i class="fas fa-redo" aria-hidden="true"></i>
+                            Reset Filters
+                        </button>
+                        <button id="show-results" class="show-results-btn" type="button">Show Results</button>
+                    </div>
+                </div>
+            </details>
         </aside>
 
         <!-- Main Dashboard -->
-        <section class="dashboard-main" aria-label="Repository dashboard">
+        <section class="dashboard-main" aria-labelledby="results-title">
+            <div id="results-heading" class="results-heading" tabindex="-1">
+                <h2 id="results-title">AI</h2>
+                <p id="result-summary" role="status">Loading repositories…</p>
+            </div>
+            <dl class="stats-bar">
+                <div class="stat-item">
+                    <dt class="stat-label">Matching Repos</dt>
+                    <dd class="stat-number" id="total-repos">–</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-label">Total Stars</dt>
+                    <dd class="stat-number" id="total-stars">–</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-label">Total Forks</dt>
+                    <dd class="stat-number" id="total-forks">–</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-label">Languages</dt>
+                    <dd class="stat-number" id="total-languages">–</dd>
+                </div>
+            </dl>
             <!-- Loading State -->
             <div class="loading-container" id="loading">
                 <div class="loading-spinner"></div>
@@ -163,7 +172,7 @@
             </div>
 
             <!-- Error State -->
-            <div class="error-container" id="error-message" style="display: none;">
+            <div class="error-container" id="error-message" role="alert" style="display: none;">
                 <i class="fas fa-exclamation-triangle error-icon"></i>
                 <p class="error-text">Failed to load repositories. Please try again.</p>
                 <button class="retry-btn">Retry</button>
@@ -173,17 +182,17 @@
             <div class="repos-grid" id="repos-container"></div>
 
             <!-- Empty State -->
-            <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-state" id="empty-state" hidden>
                 <i class="fas fa-search empty-icon"></i>
                 <h3>No repositories found</h3>
-                <p>Try adjusting your filters or search criteria</p>
+                <p id="empty-text">Try a different language or date range.</p>
             </div>
 
             <!-- Load More -->
             <div class="load-more-container">
-                <button id="load-more" class="load-more-btn" style="display: none;">
-                    Load More Repositories
-                    <i class="fas fa-arrow-down"></i>
+                <button id="load-more" class="load-more-btn" type="button" hidden>
+                    <span>Load More Repositories</span>
+                    <i class="fas fa-arrow-down" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
@@ -199,7 +208,7 @@
                     <span class="version">v1.0.0</span>
                 </p>
                 <p class="footer-note">
-                    Data updates daily at 00:00 UTC •
+                    Data is scheduled to update every other Monday at 00:15 UTC •
                     <a href="https://github.com/imeyerkimera/github-repo-dashboard"
                        target="_blank"
                        rel="noopener noreferrer">
