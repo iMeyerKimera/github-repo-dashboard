@@ -2,7 +2,7 @@
 
 ![Dashboard Preview](assets/preview.png)
 
-A beautiful, responsive dashboard for exploring GitHub repositories categorized by topics like AI, Energy, FinTech, and more. Filter by stars, forks, trending status, and other statistics. **Auto-updates daily** via GitHub Actions.
+A beautiful, responsive dashboard for exploring GitHub repositories categorized by topics like AI, Energy, FinTech, and more. Filter by stars, forks, trending status, and other statistics. **Auto-updates every two weeks** via GitHub Actions.
 
 **Live Demo**: [https://imeyerkimera.github.io/github-repo-dashboard](https://imeyerkimera.github.io/github-repo-dashboard)
 
@@ -13,9 +13,9 @@ A beautiful, responsive dashboard for exploring GitHub repositories categorized 
 - **Responsive Design**: Works on desktop, tablet, and mobile
 - **Dark/Light Theme**: Automatic theme detection with manual toggle
 - **Accessibility**: WCAG compliant with keyboard navigation
-- **Real-time Stats**: Live statistics for loaded repositories
+- **Matching Stats**: Repository, star, fork, and language totals follow the active filters
 - **Smart Sharing**: One-click sharing to Twitter, LinkedIn, and copy-to-clipboard
-- **Daily Auto-Updates**: Data refreshes automatically every 24 hours
+- **Automatic Updates**: Data refreshes every two weeks
 - **Energy Category**: Special focus on renewable energy, solar, wind, and smart grid technologies
 
 ## 🛠️ Setup Instructions
@@ -26,8 +26,8 @@ git clone https://github.com/imeyerkimera/github-repo-dashboard.git
 cd github-repo-dashboard
 ```
 
-### 2. Add GitHub Token (Required for Daily Updates)
-For automatic daily updates via GitHub Actions:
+### 2. Add GitHub Token (Required for Automatic Updates)
+For automatic updates via GitHub Actions:
 1. Go to [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens)
 2. Generate a new token with `public_repo` scope
 3. In your repository, go to Settings > Secrets and variables > Actions
@@ -59,13 +59,13 @@ github-repo-dashboard/
 ├── scripts/               # JavaScript files
 │   ├── main.js           # Main application logic
 │   └── github-api.js     # GitHub API handler with local data fallback
-├── data.json              # Auto-generated repository data (updated daily)
+├── data/data.json         # Auto-generated repository data (updated every two weeks)
 ├── config.js             # Configuration and categories
 ├── scripts/
 │   └── fetch_repos.py    # Python script for data collection
 ├── .github/
 │   └── workflows/
-│       └── update_data.yml # GitHub Actions workflow
+│       └── update-data.yml # GitHub Actions workflow
 ├── assets/               # Images, icons, fonts
 └── README.md
 ```
@@ -73,16 +73,16 @@ github-repo-dashboard/
 ## 🚀 Usage
 
 1. **Select a Category**: Click on category buttons (AI, Energy, FinTech, etc.)
-2. **Sort Repositories**: Use dropdown to sort by stars, forks, trending, newest, or recently updated
+2. **Sort Repositories**: Sort by stars, forks, lifetime stars per day, newest, or recently updated
 3. **Filter Further**: Use language and date range filters
-4. **Load More**: Click "Load More" to see additional repositories
+4. **Load More**: Reveal more matches from the snapshot, or fetch another page when using live search
 5. **Share**: Click the share button on any repository card to share on Twitter, LinkedIn, or copy link
 6. **Toggle Theme**: Switch between light/dark mode in the header
 
 ## ⚙️ How It Works
 
 ### Data Collection (Automatic)
-- **GitHub Action** runs daily at midnight UTC
+- **GitHub Action** refreshes data every other Monday at 00:15 UTC
 - **Python script** (`fetch_repos.py`) fetches trending repositories for all categories
 - **Data is cached** in `data.json` for fast loading
 - **Fallback system**: Uses cached data if GitHub API rate limits are exceeded
@@ -92,7 +92,7 @@ github-repo-dashboard/
 - **Local-first**: Loads from `data.json` first, falls back to GitHub API
 - **Smart caching**: Browser caches API responses for 30 minutes
 - **Share modal**: Modern sharing interface with custom messages
-- **Responsive stats**: Real-time statistics update as you filter
+- **Result totals**: The snapshot combines each category's ranking buckets and counts each matching repository once, even before all cards are shown. Without a fresh snapshot, stats and filters cover only the GitHub search results loaded so far.
 
 ## 🔧 Configuration Options
 
@@ -103,11 +103,11 @@ github-repo-dashboard/
 
 ### Cache Settings
 - **Browser cache**: 30 minutes for API responses
-- **Local data**: Used if less than 7 days old
+- **Local data**: Used if less than 15 days old, allowing one extra day for delays
 - **Manual refresh**: Click refresh button to clear cache
 
-### Trending Calculation
-Trending score is calculated based on commit activity over 7 days
+### Stars per Day
+This sort uses total stars divided by the repository's age in days. It is a lifetime average, not a measure of recent activity.
 
 ## 🌐 Sharing & Social Features
 
@@ -162,11 +162,11 @@ Trending score is calculated based on commit activity over 7 days
 
 **Theme Not Working**: Clear localStorage and reload the page
 
-## 🔄 Daily Updates
+## 🔄 Automatic Updates
 
-The dashboard automatically updates every 24 hours via GitHub Actions:
+The dashboard is scheduled to update every two weeks via GitHub Actions:
 
-1. **Schedule**: Runs at 00:00 UTC daily
+1. **Schedule**: Checks each Monday at 00:15 UTC and refreshes on alternating Mondays, counted from November 30, 2026
 2. **Process**: Fetches trending repos for all 11 categories
 3. **Commit**: Updates `data.json` automatically
 4. **Deploy**: Changes are live immediately on GitHub Pages
